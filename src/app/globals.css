@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: 27 26 23;
+  --mist: 230 241 236;
+  --moss: 125 166 138;
+  --ember: 216 154 91;
+  --clay: 226 194 166;
+  --shell: 247 239 230;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-body), "Helvetica Neue", Arial, sans-serif;
+  color: rgb(var(--ink) / 1);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(226, 194, 166, 0.5), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(125, 166, 138, 0.35), transparent 42%),
+    linear-gradient(140deg, #fbf6ef 0%, #e6efe9 45%, #efe0cf 100%);
+}
+
+::selection {
+  background: rgba(216, 154, 91, 0.4);
+}
+
+.font-display {
+  font-family: var(--font-display), "Times New Roman", serif;
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-3xl border border-white/50 bg-white/70 shadow-glow backdrop-blur;
+  }
+
+  .window-frame {
+    @apply rounded-[28px] border border-white/70 bg-gradient-to-br from-white/90 via-white/60 to-white/30 shadow-[0_24px_60px_rgba(27,26,23,0.18)];
+  }
+}
